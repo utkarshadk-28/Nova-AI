@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>NOVA — Your focused workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NOVA</span></a>
+    <p class="side-label">WORKSPACE</p>
+    <button class="nav-item active" data-target="overview">⌂ <span>Overview</span></button>
+    <button class="nav-item" data-target="documents">▤ <span>Documents</span></button>
+    <button class="nav-item" data-target="assistant">✳ <span>Assistant</span></button>
+    <button class="nav-item" data-target="tasks">☷ <span>Tasks</span></button>
+    <div class="sidebar-bottom"><span class="status-dot"></span> All systems operational</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1 id="page-title">Good to see you.</h1></div><div class="avatar">N</div></header>
+    <section id="overview" class="view">
+      <div class="welcome-card"><div><p class="eyebrow light">MONDAY MOTIVATION, EVERY DAY</p><h2>Make room for<br>meaningful work.</h2><p>Your documents, answers and next steps — in one calm place.</p></div><div class="orb"><span>✳</span></div></div>
+      <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your workspace</h2></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">▤</span><p>Documents</p><strong id="stat-docs">0</strong><small>Files in your library</small></article>
+        <article class="stat-card"><span class="stat-icon">☷</span><p>Tasks pending</p><strong id="stat-pending">0</strong><small>Things to move forward</small></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><p>Tasks completed</p><strong id="stat-completed">0</strong><small>Progress made</small></article>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-target="documents"><span>＋</span><b>Add a document</b><small>Bring your knowledge together</small></button>
+        <button class="quick-card" data-target="assistant"><span>✳</span><b>Ask your workspace</b><small>Find answers in your files</small></button>
+        <button class="quick-card" data-target="tasks"><span>☷</span><b>Plan your next step</b><small>Keep important work moving</small></button>
+      </div>
+    </section>
+    <section id="documents" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">YOUR KNOWLEDGE, ORGANIZED</p><h2>Document hub</h2><p class="muted">Upload PDF, TXT, Markdown or CSV files (max 10 MB each).</p></div></div>
+      <div class="panel upload-panel"><div class="upload-symbol">↑</div><div><b>Bring your files into NOVA</b><p class="muted">Your files are stored locally in this app's SQLite database.</p></div><label class="primary-button">Choose file<input id="file-input" type="file" accept=".pdf,.txt,.md,.csv" hidden></label></div>
+      <p id="upload-message" class="message" aria-live="polite"></p>
+      <div class="panel"><div class="panel-heading"><h3>Your library</h3><span class="pill" id="doc-count">0 files</span></div><div id="document-list" class="item-list"></div></div>
+    </section>
+    <section id="assistant" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">GROUNDED IN YOUR FILES</p><h2>Ask NOVA</h2><p class="muted">Searches the text in your uploaded documents and shows matching excerpts.</p></div></div>
+      <div class="panel assistant-panel"><div class="assistant-intro"><span class="assistant-mark">✳</span><div><b>Your knowledge assistant</b><p class="muted">No paid APIs. No external AI service. Just transparent keyword retrieval.</p></div></div>
+        <form id="ask-form"><textarea id="question" placeholder="Ask a question about your uploaded documents..." required></textarea><button class="primary-button" type="submit">Find answers <span>↗</span></button></form>
+        <div id="answer-area" class="answer-area"><p class="muted">Your source-backed results will appear here.</p></div>
+      </div>
+    </section>
+    <section id="tasks" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">SMALL STEPS, REAL PROGRESS</p><h2>Task manager</h2><p class="muted">Capture what matters and keep moving.</p></div></div>
+      <div class="panel"><form id="task-form" class="task-form"><input id="task-title" placeholder="What needs to get done?" required><button class="primary-button" type="submit">Add task ＋</button></form><div id="task-list" class="item-list"></div></div>
+    </section>
+    <footer>Designed for focus. Built with care. <span>NOVA · v1.0</span></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
