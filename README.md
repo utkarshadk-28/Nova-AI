@@ -28,6 +28,20 @@ python -m uvicorn app:app --reload
 ```
 Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs.
 
+## Deploy a public demo on Render
+
+This repository includes a `render.yaml` Blueprint. To publish NOVA:
+
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect the GitHub repository `utkarshadk-28/Nova-AI`.
+3. Select the repository's `main` branch and apply the Blueprint.
+4. Choose the free web-service plan if prompted, then wait for the first deploy.
+5. Open the public `onrender.com` URL shown by Render.
+
+The service uses Uvicorn and the `/api/health` endpoint for health checks.
+
+**Demo limitation:** the free Render filesystem is ephemeral. The local SQLite database and uploaded files can be lost when the service sleeps, restarts, or redeploys. Do not upload private or confidential documents. Persistent storage requires a separate database/storage setup.
+
 ## Project structure
 - app.py — FastAPI backend and SQLite persistence
 - static/ — responsive frontend
